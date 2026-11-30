@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     verification: {
       other: {
         "p:domain_verify": "088c6d7f5b70311e59f0be0583e38865",
+        "msvalidate.01": "0DD073B12DA131491627B9B914C430F8",
       },
     },
     alternates: { canonical: "/" },
