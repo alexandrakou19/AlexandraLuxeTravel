@@ -45,7 +45,7 @@ export default async function HomePage() {
       <InstagramRow
         heading={home.instagram.heading}
         images={home.instagram.images}
-        instagram={site.social.find((s) => s.network === "instagram")}
+        social={site.social}
       />
       <ClosingCta heading={home.closing.heading} body={home.closing.body} image={home.closing.image} location="home-closing" />
     </>

@@ -1,30 +1,24 @@
-import { InstagramLogo } from "@phosphor-icons/react/ssr"
-
 import { Photo } from "@/components/editorial/photo"
 import { Reveal } from "@/components/motion/reveal"
+import { SocialLinks } from "@/components/site/social-links"
 import type { Media, SocialLink } from "@/content/types"
 
+const PINTEREST_URL = "https://www.pinterest.com/alexandraluxetravel/"
+
 /** A curated row of her photos (managed in content, not a live feed). */
-export function InstagramRow({ heading, images, instagram }: { heading: string; images: Media[]; instagram?: SocialLink }) {
+export function InstagramRow({ heading, images, social }: { heading: string; images: Media[]; social: SocialLink[] }) {
   if (!images.length) return null
+  const instagram = social.find((s) => s.network === "instagram")
+  const links = social
+    .filter((s) => ["instagram", "pinterest", "facebook"].includes(s.network))
+    .map((s) => (s.network === "pinterest" ? { ...s, url: PINTEREST_URL } : s))
   return (
     <section aria-labelledby="instagram-heading" className="section-pad overflow-hidden">
       <div className="container-editorial flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <Reveal as="h2" variant="lines" id="instagram-heading" className="display-2">
           {heading}
         </Reveal>
-        {instagram ? (
-          <a
-            href={instagram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 text-[0.95rem]"
-          >
-            <InstagramLogo weight="light" aria-hidden className="size-5" />
-            <span className="link-draw">{instagram.handle ?? "Instagram"}</span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        ) : null}
+        <SocialLinks links={links} className="-ml-3 md:ml-0" />
       </div>
       <Reveal
         as="ul"
